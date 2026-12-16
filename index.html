@@ -195,6 +195,22 @@ a:hover{text-decoration:underline}
   .tab .short{display:inline}
   .sidebar{grid-template-columns:1fr}
 }
+
+/* ===== Selected projects ===== */
+.project-list{margin:0;padding:0;list-style:none}
+.selected-project{display:grid;grid-template-columns:minmax(0,1fr) 176px;align-items:start;gap:16px;padding:12px 0}
+.selected-project:first-child{padding-top:4px}
+.selected-project:last-child{padding-bottom:0}
+.selected-project + .selected-project{border-top:1px solid var(--border-muted)}
+.selected-project h4{margin:0 0 3px;font-size:14px;font-weight:600}
+.selected-project p{margin:0}
+.selected-project .project-fact{margin-top:4px;font-size:13px;color:var(--fg-muted)}
+.project-preview{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-subtle)}
+.project-preview-event{aspect-ratio:3 / 2;object-fit:cover;object-position:center 76%}
+@media (max-width:600px){
+  .selected-project{grid-template-columns:1fr;gap:8px}
+  .project-preview{width:min(100%,224px)}
+}
 </style>
 </head>
 <body>
@@ -267,6 +283,41 @@ a:hover{text-decoration:underline}
         <!-- ============ CONVERSATION ============ -->
         <section class="panel active" data-panel="conversation">
           <div class="timeline">
+
+            <div class="tl-item">
+              <div class="avatar">DA</div>
+              <section class="comment" aria-labelledby="selected-projects">
+                <div class="comment-head"><strong>quantodaniel</strong> shared selected projects</div>
+                <div class="comment-body">
+                  <h3 id="selected-projects">Selected projects</h3>
+                  <ul class="project-list">
+                    <li class="selected-project">
+                      <div>
+                        <h4>Radar CAC</h4>
+                        <p>Retailer data feeds a cached Next.js catalog backed by PostgreSQL. Scheduled imports use schema-validated AI extraction where needed and record run status, duration, and errors in the back office.</p>
+                        <p class="project-fact"><strong>1,000+</strong> daily accesses</p>
+                      </div>
+                      <img class="project-preview" src="assets/radar-cac.webp" width="1272" height="860" alt="Radar CAC product page with price information, specs, and a price-drop alert for hearing protection.">
+                    </li>
+                    <li class="selected-project">
+                      <div>
+                        <h4>Meet 4 Coffee (m4c)</h4>
+                        <p>Built a localized Next.js team hub and a separate admin app for a coworker matching product. They share UI components and use Supabase for authentication and team data.</p>
+                      </div>
+                      <img class="project-preview" src="assets/meet4coffee.webp" width="1250" height="825" alt="Meet 4 Coffee landing page and its colorful matching, campaigns, and scheduling cards.">
+                    </li>
+                    <li class="selected-project">
+                      <div>
+                        <h4>WeShop</h4>
+                        <p>We built the first React and Node marketplace in a team of four and focused testing on the purchase flow.</p>
+                        <p class="project-fact">2019–2020 · Later acquired</p>
+                      </div>
+                      <img class="project-preview project-preview-event" src="assets/weshop.webp" width="880" height="888" alt="A speaker holding a microphone on stage during a WeShop presentation.">
+                    </li>
+                  </ul>
+                </div>
+              </section>
+            </div>
 
             <div class="tl-item">
               <div class="avatar">DA</div>
